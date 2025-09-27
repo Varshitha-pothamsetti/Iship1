@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskCrown Dashboard</title>
+    <style>
+        /* TaskCrown Dashboard Design System */
+        :root {
+            /* Background System */
+            --background: 60 9% 98%; /* #fefefc */
+            --foreground: 240 100% 15%; /* #08144f */
+            --surface: 60 9% 98%; /* #fefefc */
+            
+            /* Card System */
+            --card: 0 0% 100%;
+            --card-foreground: 240 100% 15%; /* #08144f */
+            --card-border: 240 6% 90%;
+            
+            /* Brand Colors - TaskCrown Blue Theme */
+            --primary: 240 100% 15%; /* #08144f */
+            --primary-foreground: 60 9% 98%; /* #fefefc */
+            --primary-light: 199 100% 95%;
+            --primary-muted: 199 30% 70%;
+            
+            /* Crown/Achievement Colors - Gold System */
+            --crown-gold: 45 100% 65%;
+            --crown-gold-light: 45 100% 95%;
+            --crown-silver: 0 0% 75%;
+            --crown-bronze: 25 75% 60%;
+            
+            /* Status Colors */
+            --success: 142 76% 36%;
+            --success-foreground: 0 0% 100%;
+            --success-light: 142 76% 95%;
+            
+            --warning: 45 93% 47%;
+            --warning-foreground: 0 0% 100%;
+            --warning-light: 45 93% 95%;
+            
+            --danger: 0 84% 60%;
+            --danger-foreground: 0 0% 100%;
+            --danger-light: 0 84% 95%;
+            
+            /* Neutral System */
+            --muted: 240 4.8% 95.9%;
+            --muted-foreground: 240 3.8% 46.1%;
+            
+            --accent: 240 4.8% 95.9%;
+            --accent-foreground: 240 5.9% 10%;
+            
+            /* Interactive Elements */
+            --border: 240 5.9% 90%;
+            --input: 240 5.9% 90%;
+            --ring: 210 100% 70%; /* #42c4ff */
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #42c4ff, #08144f);
+            --gradient-crown: linear-gradient(135deg, hsl(45 100% 65%), hsl(35 100% 70%));
+            --gradient-surface: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            
+            /* Shadows */
+            --shadow-soft: 0 2px 8px hsl(240 10% 3.9% / 0.05);
+            --shadow-medium: 0 4px 16px hsl(240 10% 3.9% / 0.1);
+            --shadow-strong: 0 8px 32px hsl(240 10% 3.9% / 0.15);
+            --shadow-crown: 0 4px 20px hsl(45 100% 65% / 0.3);
+            
+            /* Animations */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            --radius: 0.75rem;
+            
+            /* Sidebar Variables */
+            --sidebar-background: 240 5% 96%;
+            --sidebar-foreground: 240 10% 3.9%;
+            --sidebar-primary: 210 100% 70%; /* #42c4ff */
+            --sidebar-primary-foreground: 0 0% 100%;
+            --sidebar-accent: 210 100% 95%;
+            --sidebar-accent-foreground: 210 100% 70%;
+            --sidebar-border: 240 5.9% 90%;
+            --sidebar-ring: 210 100% 70%;
+            
+            /* TaskCrown Specific Colors */
+            --primary-light: #fefefc;
+            --primary-dark: #08144f;
+            --accent-blue: #42c4ff;
+            --text-light: #fefefc;
+            --text-dark: #08144f;
+            --bg-light: #f8fafc;
+            --bg-dark: #000000;
+            --card-light: rgba(254, 254, 252, 0.9);
+            --card-dark: rgba(0, 0, 0, 0.9);
+            --border-light: rgba(8, 20, 79, 0.1);
+            --border-dark: rgba(254, 254, 252, 0.1);
+        }
+
+        /* Dark theme variables */
+        [data-theme="dark"] {
+            --background: 240 10% 3.9%; /* Dark background */
+            --foreground: 60 9% 98%; /* #fefefc (very light off-white) */
+            --surface: 240 7% 8%;
+            --card: 240 10% 6%;
+            --card-foreground: 60 9% 98%; /* #fefefc */
+            --card-border: 240 6% 15%;
+            --primary: 199 100% 66%; /* #42c4ff (bright cyan/sky blue) */
+            --primary-foreground: 240 10% 3.9%; /* Dark background */
+            --accent: 199 100% 66%; /* #42c4ff (bright cyan/sky blue) */
+            --accent-foreground: 240 10% 3.9%; /* Dark background */
+            --muted: 240 4.8% 8%;
+            --muted-foreground: 240 3.8% 60%;
+            --border: 240 6% 15%;
+            --input: 240 6% 15%;
+            --sidebar-background: 240 10% 6%;
+            --sidebar-foreground: 60 9% 98%; /* #fefefc */
+            --sidebar-border: 240 6% 15%;
+            --sidebar-primary: 199 100% 66%; /* #42c4ff (bright cyan/sky blue) */
+            --sidebar-primary-foreground: 240 10% 3.9%; /* Dark background */
+            --sidebar-accent: 199 100% 15%; /* Darker accent for hover */
+            --sidebar-accent-foreground: 199 100% 66%; /* #42c4ff (bright cyan/sky blue) */
+            --sidebar-ring: 199 100% 66%; /* #42c4ff (bright cyan/sky blue) */
+            --gradient-surface: linear-gradient(135deg, #1e293b, #334155);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: hsl(var(--background, 240 10% 98%));
+            color: hsl(var(--foreground, 240 10% 3.9%));
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: hsl(var(--sidebar-background));
+            backdrop-filter: blur(20px);
+            border-right: 1px solid hsl(var(--sidebar-border));
+            padding: 1.5rem;
+            overflow-y: auto;
+            transition: var(--transition-smooth);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            z-index: 40;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .user-profile {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-profile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6rem;
+            height: 6rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(3rem, -3rem);
+        }
+
+        .user-profile.collapsed {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .user-details h3 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-details p {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .user-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .crown-count {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .level-badge {
+            background: hsl(var(--crown-gold));
+            color: black;
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: hsl(var(--sidebar-foreground));
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: calc(var(--radius) - 2px);
+            color: hsl(var(--sidebar-foreground));
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: hsl(var(--sidebar-accent));
+            color: hsl(var(--sidebar-accent-foreground));
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: hsl(var(--sidebar-primary));
+            color: hsl(var(--sidebar-primary-foreground));
+            font-weight: 600;
+            border-left: 3px solid hsl(var(--sidebar-ring));
+            box-shadow: 0 2px 8px hsl(var(--sidebar-primary) / 0.3);
+        }
+
+        .nav-icon {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle {
+            position: absolute;
+            top: 1rem;
+            right: -1rem;
+            background: hsl(var(--card));
+            border: 1px solid hsl(var(--border));
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin-left: 280px;
+        }
+
+        .header {
+            background: hsl(var(--card));
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid hsl(var(--border));
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Card Styles */
+        .card {
+            background: hsl(var(--card));
+            backdrop-filter: blur(20px);
+            border: 1px solid hsl(var(--card-border));
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-1 { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+        @media (max-width: 1024px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-5 { grid-template-columns: repeat(3, 1fr); }
+            .main-content { margin-left: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-5 { grid-template-columns: 1fr; }
+            .main-content { margin-left: 0; }
+            .sidebar { width: 100%; position: fixed; z-index: 1000; transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+        }
+
+        /* Greeting Card */
+        .greeting-card {
+            background: var(--gradient-primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .greeting-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8rem;
+            height: 8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(4rem, -4rem);
+        }
+
+        .greeting-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 6rem;
+            height: 6rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-3rem, 3rem);
+        }
+
+        .greeting-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .greeting-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .greeting-subtitle {
+            opacity: 0.8;
+            font-size: 0.875rem;
+        }
+
+        .user-avatar-large {
+            font-size: 2.5rem;
+        }
+
+        .user-stats-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .badge-gold {
+            background: hsl(var(--crown-gold));
+            color: black;
+        }
+
+        .badge-success {
+            background: rgba(142, 205, 89, 0.2);
+            color: white;
+            border: 1px solid rgba(142, 205, 89, 0.3);
+        }
+
+        /* Metrics Panel */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .metric-card {
+            border-left: 4px solid;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .metric-card.success { border-left-color: hsl(var(--success)); }
+        .metric-card.primary { border-left-color: var(--accent-blue); }
+        .metric-card.warning { border-left-color: hsl(var(--warning)); }
+        .metric-card.danger { border-left-color: hsl(var(--danger)); }
+
+        .metric-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-info h3 {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .metric-trend {
+            font-size: 0.75rem;
+            color: hsl(var(--muted-foreground));
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.25rem;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Progress Bars */
+        .progress {
+            background: hsl(var(--muted));
+            border-radius: 0.5rem;
+            height: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: calc(var(--radius) - 2px);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: hsl(var(--primary) / 0.9);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--foreground));
+            border: 1px solid hsl(var(--border));
+        }
+
+        .btn-outline:hover {
+            background: hsl(var(--accent));
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        /* Icons */
+        .icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+        }
+
+        .icon-lg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        /* Streak Tracker */
+        .streak-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+            margin: 1rem 0;
+        }
+
+        .streak-day {
+            text-align: center;
+        }
+
+        .streak-day-label {
+            font-size: 0.75rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 0.25rem;
+        }
+
+        .streak-day-circle {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .streak-day-circle.completed {
+            background: hsl(var(--warning));
+            color: white;
+        }
+
+        .streak-day-circle.today {
+            background: rgba(255, 133, 27, 0.1);
+            border: 2px solid rgba(255, 133, 27, 0.3);
+            color: hsl(var(--warning));
+        }
+
+        .streak-day-circle.empty {
+            background: hsl(var(--muted));
+            color: hsl(var(--muted-foreground));
+        }
+
+        /* Quick Actions */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            height: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .action-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .action-title {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .action-desc {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .crown-shimmer {
+            background: var(--gradient-crown);
+            background-size: 200% 200%;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            from { box-shadow: var(--shadow-crown); }
+            to { box-shadow: 0 4px 25px hsl(45 100% 65% / 0.5); }
+        }
+
+        .achievement-glow {
+            box-shadow: var(--shadow-crown);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            width: 350px;
+            max-height: 500px;
+            background: hsl(var(--card));
+            border: 1px solid hsl(var(--border));
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-strong);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .ai-assistant.hidden {
+            transform: translateY(-50%) translateX(400px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ai-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 3.5rem;
+            height: 3.5rem;
+            background: hsl(var(--primary));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            z-index: 1001;
+            transition: var(--transition-smooth);
+        }
+
+        .ai-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 1rem;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-assistant {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+                left: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+
+        .text-sm { font-size: 0.875rem; }
+        .text-xs { font-size: 0.75rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+
+        .text-center { text-align: center; }
+        .text-muted { color: hsl(var(--muted-foreground)); }
+
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+
+        .hidden { display: none; }
+        .block { display: block; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="user-profile" id="userProfile">
+                <div class="user-info">
+                    <div class="user-avatar">👨‍💻</div>
+                    <div class="user-details">
+                        <h3>Madhava Sharma</h3>
+                        <p>Senior Developer</p>
+                    </div>
+                </div>
+                <div class="user-stats">
+                    <div class="crown-count">
+                        <span class="crown-shimmer">👑</span>
+                        <span>247</span>
+                    </div>
+                    <div class="level-badge">Gold</div>
+                </div>
+            </div>
+
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <a href="employee-dashboard.html" class="nav-item active">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="tasks.html" class="nav-item">
+                        <span class="nav-icon">✅</span>
+                        <span>My Tasks</span>
+                    </a>
+                    <a href="my-calender.html" class="nav-item">
+                        <span class="nav-icon">📅</span>
+                        <span>My Calendar</span>
+                    </a>
+                    <a href="team-overview.html" class="nav-item">
+                        <span class="nav-icon">👥</span>
+                        <span>Team Overview</span>
+                    </a>
+                </div>
+
+
+
+                <div class="nav-section">
+                    <div class="nav-title">Tools</div>
+                    <a href="employee-analytics.html" class="nav-item">
+                        <span class="nav-icon">📊</span>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="request-help.html" class="nav-item">
+                        <span class="nav-icon">❓</span>
+                        <span>Request Help</span>
+                    </a>
+                    <a href="employee-resources.html" class="nav-item">
+                        <span class="nav-icon">📚</span>
+                        <span>Resources</span>
+                    </a>
+
+                </div>
+
+                                    <div class="nav-section">
+                        <div class="nav-title">Account</div>
+                        <a href="crown-stats.html" class="nav-item">
+                            <span class="nav-icon">👑</span>
+                            <span>Crown Stats</span>
+                        </a>
+                        <a href="notifications.html" class="nav-item">
+                            <span class="nav-icon">🔔</span>
+                            <span>Notifications</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <a href="#" class="nav-item" id="logout-btn" onclick="logout()">
+                            <span class="nav-icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Dashboard</h1>
+                <button class="btn btn-outline btn-sm" onclick="toggleSidebar()">☰</button>
+            </header>
+
+            <div class="content">
+                <!-- Top Section - Greeting & Streak -->
+                <div class="grid grid-3 mb-6">
+                    <div class="card greeting-card" style="grid-column: span 2;">
+                        <div class="greeting-content">
+                            <div class="greeting-header">
+                                <div>
+                                    <h1 class="greeting-title">Good Afternoon, Madhava 🌤️</h1>
+                                    <p class="greeting-subtitle">Ready to conquer your tasks today?</p>
+                                </div>
+                                <div class="user-avatar-large">👨‍💻</div>
+                            </div>
+
+                            <div class="user-stats-row">
+                                <div class="stat-item">
+                                    <span class="crown-shimmer">👑</span>
+                                    <div>
+                                        <p class="stat-value">247 Crowns</p>
+                                        <p class="stat-label">Gold Level</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <span>🔥</span>
+                                    <div>
+                                        <p class="stat-value">5 Day Streak</p>
+                                        <p class="stat-label">Keep it up!</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <span>📈</span>
+                                    <div>
+                                        <p class="stat-value">+12% This Week</p>
+                                        <p class="stat-label">Productivity</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="badges">
+                                <span class="badge badge-secondary">Senior Developer</span>
+                                <span class="badge badge-gold">Top Performer</span>
+                                <span class="badge badge-success">On Track</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Streak Tracker -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>🔥</span>
+                                Daily Streak
+                            </h3>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold" style="color: hsl(var(--warning));">5</p>
+                                <p class="text-xs text-muted">days</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="text-sm text-muted mb-2">Last 7 days</p>
+                            <div class="streak-calendar">
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Mon</p>
+                                    <div class="streak-day-circle completed">25</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Tue</p>
+                                    <div class="streak-day-circle completed">26</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Wed</p>
+                                    <div class="streak-day-circle completed">27</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Thu</p>
+                                    <div class="streak-day-circle completed">28</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Fri</p>
+                                    <div class="streak-day-circle completed">29</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Sat</p>
+                                    <div class="streak-day-circle empty">30</div>
+                                </div>
+                                <div class="streak-day">
+                                    <p class="streak-day-label">Sun</p>
+                                    <div class="streak-day-circle today">31</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Goal: 7 days</span>
+                                <span class="font-medium">5/7</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 71%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="text-sm" style="color: hsl(var(--warning));">
+                                2 more days to reach your goal!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Panel -->
+                <div class="mb-6">
+                    <div class="card-header">
+                        <h2 class="card-title">Key Metrics</h2>
+                        <button class="btn btn-outline btn-sm">View Details</button>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="card metric-card success" onclick="handleMetricClick('completed')">
+                            <div class="metric-content">
+                                <div class="metric-info">
+                                    <h3>Completed Tasks</h3>
+                                    <p class="metric-value">12</p>
+                                    <p class="metric-trend">
+                                        <span>📈</span>
+                                        +3 today
+                                    </p>
+                                </div>
+                                <div class="metric-icon">✅</div>
+                            </div>
+                        </div>
+                        <div class="card metric-card primary" onclick="handleMetricClick('ongoing')">
+                            <div class="metric-content">
+                                <div class="metric-info">
+                                    <h3>Ongoing Tasks</h3>
+                                    <p class="metric-value">8</p>
+                                    <p class="metric-trend">
+                                        <span>📈</span>
+                                        2 in progress
+                                    </p>
+                                </div>
+                                <div class="metric-icon">⏰</div>
+                            </div>
+                        </div>
+                        <div class="card metric-card warning" onclick="handleMetricClick('due-today')">
+                            <div class="metric-content">
+                                <div class="metric-info">
+                                    <h3>Due Today</h3>
+                                    <p class="metric-value">3</p>
+                                    <p class="metric-trend">
+                                        <span>📈</span>
+                                        High priority
+                                    </p>
+                                </div>
+                                <div class="metric-icon">📅</div>
+                            </div>
+                        </div>
+                        <div class="card metric-card danger" onclick="handleMetricClick('overdue')">
+                            <div class="metric-content">
+                                <div class="metric-info">
+                                    <h3>Overdue</h3>
+                                    <p class="metric-value">1</p>
+                                    <p class="metric-trend">
+                                        <span>📈</span>
+                                        Needs attention
+                                    </p>
+                                </div>
+                                <div class="metric-icon">⚠️</div>
+                            </div>
+                        </div>
+                        <div class="card metric-card primary" onclick="handleMetricClick('weekly-goal')">
+                            <div class="metric-content">
+                                <div class="metric-info">
+                                    <h3>Weekly Goal</h3>
+                                    <p class="metric-value">48%</p>
+                                    <p class="metric-trend">
+                                        <span>📈</span>
+                                        12/25 completed
+                                    </p>
+                                </div>
+                                <div class="metric-icon">🎯</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Section - Efficiency & Calendar -->
+                <div class="grid grid-2 mb-6">
+                    <!-- Efficiency Tracker -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>📊</span>
+                                Efficiency Tracker
+                            </h3>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold" style="color: var(--accent-blue);">82%</p>
+                                <p class="text-xs text-muted">Overall Score</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Task Completion Rate</span>
+                                <span class="font-medium">75%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Weekly Goal Progress</span>
+                                <span class="font-medium">12/25 tasks</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 48%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="font-medium text-sm mb-3">Task Distribution</h4>
+                            <div class="flex gap-2" style="height: 1rem; border-radius: 0.5rem; overflow: hidden; background: hsl(var(--muted));">
+                                <div style="width: 60%; background: hsl(var(--success));" title="Completed: 12"></div>
+                                <div style="width: 30%; background: hsl(var(--primary));" title="Ongoing: 8"></div>
+                                <div style="width: 10%; background: hsl(var(--danger));" title="Overdue: 1"></div>
+                            </div>
+                            <div class="grid grid-3 gap-2 text-xs mt-2">
+                                <div class="flex items-center gap-1">
+                                    <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(var(--success));"></div>
+                                    <span>Completed: 12</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(var(--primary));"></div>
+                                    <span>Ongoing: 8</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(var(--danger));"></div>
+                                    <span>Overdue: 1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 0.75rem; background: rgba(66, 196, 255, 0.1); border-radius: calc(var(--radius) - 2px);">
+                            <div class="flex items-start gap-2">
+                                <span>📈</span>
+                                <div class="text-sm">
+                                    <p class="font-medium" style="color: var(--accent-blue);">Improvement Tips</p>
+                                    <p class="mt-1" style="color: var(--accent-blue); opacity: 0.8;">
+                                        Focus on clearing overdue tasks to boost your efficiency score.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Snapshot -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>📅</span>
+                                Calendar Snapshot
+                            </h3>
+                            <button class="btn btn-outline btn-sm">
+                                View Full Calendar
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-medium text-sm">Today (Oct 31)</h4>
+                                <span class="badge" style="background: hsl(var(--danger)); color: white;">3 tasks</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border) / 0.5); background: hsl(var(--card) / 0.5);">
+                                    <span>⏰</span>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p class="text-sm font-medium">Review client presentation</p>
+                                        <p class="text-xs text-muted">Due: 2:00 PM</p>
+                                    </div>
+                                    <span class="badge" style="background: hsl(var(--danger)); color: white; font-size: 0.75rem;">high</span>
+                                </div>
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border) / 0.5); background: hsl(var(--card) / 0.5);">
+                                    <span>⏰</span>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p class="text-sm font-medium">Team standup meeting</p>
+                                        <p class="text-xs text-muted">Due: 9:30 AM</p>
+                                    </div>
+                                    <span class="badge" style="background: hsl(var(--warning)); color: white; font-size: 0.75rem;">medium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4" style="padding-top: 0.5rem; border-top: 1px solid hsl(var(--border) / 0.5);">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-medium text-sm">Tomorrow (Nov 1)</h4>
+                                <span class="badge badge-outline">2 tasks</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); background: hsl(var(--muted) / 0.3);">
+                                    <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(var(--primary) / 0.6);"></div>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p class="text-sm">Sprint planning session</p>
+                                    </div>
+                                    <span class="badge badge-outline text-xs">medium</span>
+                                </div>
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); background: hsl(var(--muted) / 0.3);">
+                                    <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(var(--primary) / 0.6);"></div>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <p class="text-sm">Code review with team</p>
+                                    </div>
+                                    <span class="badge badge-outline text-xs">low</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2 gap-2">
+                            <button class="btn btn-outline btn-sm text-xs">Add Event</button>
+                            <button class="btn btn-outline btn-sm text-xs">Schedule Task</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section - Quick Actions, Team Activity, Task Focus -->
+                <div class="grid grid-3 mb-6">
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>⚡</span>
+                                Quick Actions
+                            </h3>
+                        </div>
+
+                        <div class="quick-actions-grid mb-4">
+                            <button class="btn action-btn" style="background: hsl(var(--warning)); color: white;" onclick="showNotification('Help request sent to team', 'info')">
+                                <span class="action-icon">❓</span>
+                                <div>
+                                    <p class="action-title">Request Help</p>
+                                    <p class="action-desc">Get team assistance</p>
+                                </div>
+                            </button>
+                            <button class="btn action-btn" style="background: hsl(var(--crown-gold)); color: black;" onclick="showNotification('Opening leaderboard...', 'info')">
+                                <span class="action-icon">🏆</span>
+                                <div>
+                                    <p class="action-title">Leaderboard</p>
+                                    <p class="action-desc">See team rankings</p>
+                                </div>
+                            </button>
+                            <button class="btn action-btn" style="background: hsl(var(--success)); color: white;" onclick="showNotification('Mark tasks as complete in your task list', 'info')">
+                                <span class="action-icon">✅</span>
+                                <div>
+                                    <p class="action-title">Mark Complete</p>
+                                    <p class="action-desc">Complete pending tasks</p>
+                                </div>
+                            </button>
+                            <button class="btn action-btn" style="background: #8b5cf6; color: white;" onclick="showNotification('Voice recording feature coming soon!', 'info')">
+                                <span class="action-icon">🎤</span>
+                                <div>
+                                    <p class="action-title">Voice Log</p>
+                                    <p class="action-desc">Voice task creation</p>
+                                </div>
+                            </button>
+                            <button class="btn action-btn" style="background: #3b82f6; color: white;" onclick="showNotification('Starting 25-minute focus session', 'success')">
+                                <span class="action-icon">⏲️</span>
+                                <div>
+                                    <p class="action-title">Focus Mode</p>
+                                    <p class="action-desc">Start pomodoro timer</p>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div style="padding-top: 1rem; border-top: 1px solid hsl(var(--border) / 0.5);">
+                            <div class="flex justify-between items-center text-sm mb-2">
+                                <span class="text-muted">Today's Actions</span>
+                                <div class="flex items-center gap-4">
+                                    <span class="flex items-center gap-1">
+                                        <span>✅</span>
+                                        <span>3 completed</span>
+                                    </span>
+                                    <span class="flex items-center gap-1">
+                                        <span>👥</span>
+                                        <span>2 helped</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 0.75rem; background: rgba(66, 196, 255, 0.1); border-radius: calc(var(--radius) - 2px); margin-top: 1rem;">
+                            <div class="flex items-start gap-2">
+                                <span>⚡</span>
+                                <div class="text-sm">
+                                    <p class="font-medium" style="color: var(--accent-blue);">Pro Tip</p>
+                                    <p class="mt-1" style="color: var(--accent-blue); opacity: 0.8;">
+                                        Use keyboard shortcuts: Press 'T' for new task, 'H' for help, 'F' for focus mode!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Activity Feed -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>👥</span>
+                                Team Activity
+                            </h3>
+                            <button class="btn btn-outline btn-sm">View All</button>
+                        </div>
+
+                        <div style="max-height: 320px; overflow-y: auto;">
+                            <div class="space-y-3">
+                                <!-- Activity Item 1 -->
+                                <div style="padding: 0.75rem; border-radius: calc(var(--radius) - 2px); border-left: 4px solid hsl(var(--crown-gold)); background: hsl(var(--crown-gold-light));">
+                                    <div class="flex items-start gap-3">
+                                        <div style="width: 2rem; height: 2rem; background: hsl(var(--card)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; border: 1px solid hsl(var(--border));">
+                                            👨‍💻
+                                        </div>
+                                        <div style="flex: 1; min-width: 0;">
+                                            <div class="flex items-center gap-2">
+                                                <span>👑</span>
+                                                <p class="text-sm">
+                                                    <span class="font-medium">You</span>
+                                                    <span class="text-muted"> earned </span>
+                                                    <span class="font-medium">3 crowns today</span>
+                                                </p>
+                                            </div>
+                                            <div class="flex justify-between items-center mt-1">
+                                                <p class="text-xs text-muted">2 min ago</p>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="badge badge-gold text-xs">+3 👑</span>
+                                                    <span class="badge badge-outline text-xs">Senior Dev</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 2 -->
+                                <div style="padding: 0.75rem; border-radius: calc(var(--radius) - 2px); border-left: 4px solid hsl(var(--success)); background: hsl(var(--success-light));">
+                                    <div class="flex items-start gap-3">
+                                        <div style="width: 2rem; height: 2rem; background: hsl(var(--card)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; border: 1px solid hsl(var(--border));">
+                                            👩‍🎨
+                                        </div>
+                                        <div style="flex: 1; min-width: 0;">
+                                            <div class="flex items-center gap-2">
+                                                <span>✅</span>
+                                                <p class="text-sm">
+                                                    <span class="font-medium">Riya Sharma</span>
+                                                    <span class="text-muted"> completed </span>
+                                                    <span class="font-medium">3 tasks</span>
+                                                </p>
+                                            </div>
+                                            <div class="flex justify-between items-center mt-1">
+                                                <p class="text-xs text-muted">15 min ago</p>
+                                                <span class="badge badge-outline text-xs">Designer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 3 -->
+                                <div style="padding: 0.75rem; border-radius: calc(var(--radius) - 2px); border-left: 4px solid hsl(var(--primary)); background: hsl(var(--primary-light));">
+                                    <div class="flex items-start gap-3">
+                                        <div style="width: 2rem; height: 2rem; background: hsl(var(--card)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; border: 1px solid hsl(var(--border));">
+                                            👨‍🔧
+                                        </div>
+                                        <div style="flex: 1; min-width: 0;">
+                                            <div class="flex items-center gap-2">
+                                                <span>❓</span>
+                                                <p class="text-sm">
+                                                    <span class="font-medium">Arjun Singh</span>
+                                                    <span class="text-muted"> helped </span>
+                                                    <span class="font-medium">Akash with Client Report</span>
+                                                </p>
+                                            </div>
+                                            <div class="flex justify-between items-center mt-1">
+                                                <p class="text-xs text-muted">1 hour ago</p>
+                                                <span class="badge badge-outline text-xs">DevOps</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 1rem; border-top: 1px solid hsl(var(--border) / 0.5);">
+                            <div class="grid grid-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-lg font-bold" style="color: hsl(var(--success));">24</p>
+                                    <p class="text-xs text-muted">Tasks Today</p>
+                                </div>
+                                <div>
+                                    <p class="text-lg font-bold" style="color: hsl(var(--primary));">8</p>
+                                    <p class="text-xs text-muted">Collaborations</p>
+                                </div>
+                                <div>
+                                    <p class="text-lg font-bold" style="color: hsl(var(--crown-gold));">47</p>
+                                    <p class="text-xs text-muted">Crowns Earned</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 0.75rem; background: linear-gradient(to right, hsl(var(--primary) / 0.1), hsl(var(--crown-gold) / 0.1)); border-radius: calc(var(--radius) - 2px); text-align: center; margin-top: 1rem;">
+                            <p class="text-sm font-medium">🚀 Team Momentum is High!</p>
+                            <p class="text-xs text-muted mt-1">
+                                Your team is 15% more productive than last week
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Task Focus Area -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span>🎯</span>
+                                Focus Area
+                            </h3>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="font-medium text-sm mb-3">Today's Priority Tasks</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border));">
+                                    <input type="checkbox" style="accent-color: hsl(var(--primary));">
+                                    <span class="text-sm">Review client presentation</span>
+                                    <span class="badge" style="background: hsl(var(--danger)); color: white; font-size: 0.75rem;">High</span>
+                                </div>
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border));">
+                                    <input type="checkbox" style="accent-color: hsl(var(--primary));">
+                                    <span class="text-sm">Team standup meeting</span>
+                                    <span class="badge" style="background: hsl(var(--warning)); color: white; font-size: 0.75rem;">Med</span>
+                                </div>
+                                <div class="flex items-center gap-3" style="padding: 0.5rem; border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border));">
+                                    <input type="checkbox" style="accent-color: hsl(var(--primary));">
+                                    <span class="text-sm">Update project documentation</span>
+                                    <span class="badge" style="background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-size: 0.75rem;">Low</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="font-medium text-sm mb-3">Focus Timer</h4>
+                            <div class="text-center mb-3">
+                                <div style="font-size: 2rem; font-weight: 700; color: hsl(var(--primary));">25:00</div>
+                                <p class="text-xs text-muted">Pomodoro Session</p>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; background: var(--accent-blue);" onclick="startFocusMode()">
+                                Start Focus Session
+                            </button>
+                        </div>
+
+                        <div style="padding: 0.75rem; background: hsl(var(--primary-light)); border-radius: calc(var(--radius) - 2px);">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span>🏆</span>
+                                <span class="font-medium text-sm" style="color: hsl(var(--primary));">Today's Progress</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Focus Sessions</span>
+                                <span class="font-medium">2/4 completed</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant hidden" id="aiAssistant">
+        <div class="card" style="margin: 0; height: 100%;">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <span>🧠</span>
+                    AI Assistant
+                </h3>
+                <button onclick="toggleAI()" style="background: none; border: none; cursor: pointer;">✕</button>
+            </div>
+            
+            <div style="height: 300px; overflow-y: auto; padding: 1rem; background: hsl(var(--muted) / 0.3); border-radius: calc(var(--radius) - 2px); margin-bottom: 1rem;">
+                <div class="space-y-3" id="aiMessages">
+                    <div style="padding: 0.75rem; background: hsl(var(--primary-light)); border-radius: calc(var(--radius) - 2px); border-left: 4px solid hsl(var(--primary));">
+                        <p class="text-sm"><strong>AI:</strong> Hello! I'm here to help you be more productive. How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <input type="text" id="aiInput" placeholder="Ask me anything..." style="flex: 1; padding: 0.5rem; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) - 2px); background: hsl(var(--background));">
+                <button class="btn btn-primary" onclick="sendAIMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Toggle Button -->
+    <button class="ai-toggle" onclick="toggleAI()">
+        🧠
+    </button>
+
+    <!-- Notification Container -->
+    <div id="notifications" style="position: fixed; top: 1rem; right: 1rem; z-index: 1002;"></div>
+
+    <script>
+        // Dashboard Data
+        const dashboardData = {
+            user: {
+                name: 'Madhava Sharma',
+                role: 'Senior Developer',
+                avatar: '👨‍💻',
+                crowns: 247,
+                level: 'Gold',
+                streak: 5
+            },
+            tasks: {
+                completed: 12,
+                ongoing: 8,
+                dueToday: 3,
+                overdue: 1,
+                weeklyGoal: 25
+            },
+            focusTimer: {
+                duration: 25 * 60, // 25 minutes in seconds
+                isRunning: false,
+                timeLeft: 25 * 60
+            }
+        };
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            sidebar.classList.toggle('collapsed');
+            
+            if (sidebar.classList.contains('collapsed')) {
+                mainContent.style.marginLeft = '80px';
+                localStorage.setItem('sidebarCollapsed', 'true');
+            } else {
+                mainContent.style.marginLeft = '280px';
+                localStorage.setItem('sidebarCollapsed', 'false');
+            }
+        }
+
+        // AI Assistant
+        function toggleAI() {
+            const aiAssistant = document.getElementById('aiAssistant');
+            aiAssistant.classList.toggle('hidden');
+        }
+
+        function sendAIMessage() {
+            const input = document.getElementById('aiInput');
+            const messages = document.getElementById('aiMessages');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.style.cssText = 'padding: 0.75rem; background: hsl(var(--card)); border-radius: calc(var(--radius) - 2px); border: 1px solid hsl(var(--border)); margin-left: 2rem;';
+            userDiv.innerHTML = `<p class="text-sm"><strong>You:</strong> ${message}</p>`;
+            messages.appendChild(userDiv);
+
+            // Simulate AI response
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.style.cssText = 'padding: 0.75rem; background: hsl(var(--primary-light)); border-radius: calc(var(--radius) - 2px); border-left: 4px solid hsl(var(--primary));';
+                
+                let response = "I understand you're asking about: " + message;
+                if (message.toLowerCase().includes('task')) {
+                    response = "Here are some task management tips: 1) Break large tasks into smaller ones, 2) Set clear deadlines, 3) Use the focus timer for better concentration.";
+                } else if (message.toLowerCase().includes('help')) {
+                    response = "I can help you with task management, productivity tips, scheduling, and team collaboration. What specific area would you like assistance with?";
+                } else if (message.toLowerCase().includes('focus')) {
+                    response = "Try the Pomodoro technique: 25 minutes of focused work followed by a 5-minute break. I see you have the focus timer ready in your dashboard!";
+                }
+                
+                aiDiv.innerHTML = `<p class="text-sm"><strong>AI:</strong> ${response}</p>`;
+                messages.appendChild(aiDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Handle Enter key in AI input
+        document.getElementById('aiInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendAIMessage();
+            }
+        });
+
+        // Metric Click Handlers
+        function handleMetricClick(type) {
+            const messages = {
+                'completed': 'Showing completed tasks...',
+                'ongoing': 'Opening ongoing tasks...',
+                'due-today': 'Displaying today\'s tasks...',
+                'overdue': 'Showing overdue tasks...',
+                'weekly-goal': 'Opening weekly progress...'
+            };
+            showNotification(messages[type] || 'Opening details...', 'info');
+        }
+
+        // Focus Mode
+        function startFocusMode() {
+            if (dashboardData.focusTimer.isRunning) {
+                showNotification('Focus session already running!', 'warning');
+                return;
+            }
+            
+            dashboardData.focusTimer.isRunning = true;
+            showNotification('Starting 25-minute focus session', 'success');
+            
+            // Update button
+            const button = event.target;
+            button.textContent = 'Focus Session Running...';
+            button.disabled = true;
+            button.style.background = 'hsl(var(--success))';
+            
+            // Start countdown (simplified)
+            setTimeout(() => {
+                dashboardData.focusTimer.isRunning = false;
+                button.textContent = 'Start Focus Session';
+                button.disabled = false;
+                button.style.background = 'hsl(var(--primary))';
+                showNotification('Focus session completed! Take a break.', 'success');
+            }, 3000); // 3 seconds for demo (normally 25 minutes)
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notifications');
+            const notification = document.createElement('div');
+            
+            const colors = {
+                success: 'hsl(var(--success))',
+                warning: 'hsl(var(--warning))',
+                danger: 'hsl(var(--danger))',
+                info: 'hsl(var(--primary))'
+            };
+            
+            notification.style.cssText = `
+                background: ${colors[type]};
+                color: white;
+                padding: 0.75rem 1rem;
+                border-radius: calc(var(--radius) - 2px);
+                margin-bottom: 0.5rem;
+                box-shadow: var(--shadow-medium);
+                animation: slideIn 0.3s ease-out;
+                cursor: pointer;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="text-sm">${message}</span>
+                    <span style="margin-left: 1rem; opacity: 0.8;">✕</span>
+                </div>
+            `;
+            
+            notification.onclick = () => notification.remove();
+            container.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey) {
+                switch(e.key) {
+                    case 't':
+                        e.preventDefault();
+                        showNotification('New task created!', 'success');
+                        break;
+                    case 'h':
+                        e.preventDefault();
+                        showNotification('Help request sent to team', 'info');
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        startFocusMode();
+                        break;
+                    case 'a':
+                        e.preventDefault();
+                        toggleAI();
+                        break;
+                }
+            }
+        });
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('Welcome back! Your dashboard is ready.', 'success');
+            
+            // Set active navigation
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.getAttribute('href') === currentPath || 
+                    (currentPath === '/' && item.getAttribute('href') === '#')) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Add CSS animation for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .badge-outline {
+                background: transparent;
+                color: hsl(var(--foreground));
+                border: 1px solid hsl(var(--border));
+            }
+            
+            .space-y-2 > * + * {
+                margin-top: 0.5rem;
+            }
+            
+            .space-y-3 > * + * {
+                margin-top: 0.75rem;
+            }
+            
+            .task-item {
+                transition: all 0.3s ease;
+            }
+            
+            .task-item:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-medium);
+            }
+            
+            .activity-item {
+                transition: all 0.3s ease;
+            }
+            
+            .activity-item:hover {
+                transform: translateX(5px);
+            }
+            
+            .card {
+                transition: all 0.3s ease;
+            }
+            
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-medium);
+            }
+            
+            .stat-card {
+                transition: all 0.3s ease;
+            }
+            
+            .stat-card:hover {
+                transform: scale(1.02);
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced Dashboard State Management
+        const DashboardState = {
+            currentUser: {
+                name: 'Madhava Sharma',
+                role: 'Senior Developer',
+                avatar: '👨‍💻',
+                crowns: 247,
+                level: 'Gold',
+                productivity: 92,
+                tasksCompleted: 156,
+                streak: 12,
+                department: 'Engineering',
+                joinDate: '2023-01-15',
+                lastActive: new Date().toISOString()
+            },
+            quickStats: {
+                tasksToday: 24,
+                collaborations: 8,
+                crownsEarned: 47,
+                focusHours: 6.5,
+                projectsActive: 3,
+                meetingsToday: 2,
+                codeReviews: 5,
+                bugsFixed: 12
+            },
+            isSidebarCollapsed: false,
+            realTimeData: {
+                teamMembers: [
+                    { name: 'Riya Sharma', role: 'UI/UX Designer', status: 'online', avatar: '👩‍🎨', productivity: 88 },
+                    { name: 'Arjun Singh', role: 'DevOps Engineer', status: 'busy', avatar: '👨‍🔧', productivity: 95 },
+                    { name: 'Priya Patel', role: 'Frontend Developer', status: 'online', avatar: '👩‍💻', productivity: 91 },
+                    { name: 'Amit Kumar', role: 'Backend Developer', status: 'away', avatar: '👨‍💻', productivity: 87 }
+                ],
+                recentProjects: [
+                    { name: 'E-commerce Platform', progress: 75, deadline: '2024-02-15', team: 6 },
+                    { name: 'Mobile App Redesign', progress: 45, deadline: '2024-03-01', team: 4 },
+                    { name: 'API Integration', progress: 90, deadline: '2024-01-30', team: 3 }
+                ],
+                upcomingDeadlines: [
+                    { task: 'Database Optimization', due: '2024-01-25', priority: 'high' },
+                    { task: 'Security Audit', due: '2024-01-28', priority: 'medium' },
+                    { task: 'User Testing', due: '2024-02-01', priority: 'low' }
+                ],
+                performanceMetrics: {
+                    weekly: { tasks: 18, quality: 94, collaboration: 89 },
+                    monthly: { tasks: 67, quality: 91, collaboration: 87 },
+                    quarterly: { tasks: 189, quality: 93, collaboration: 90 }
+                }
+            },
+            notifications: [],
+            activities: []
+        };
+
+        // Enhanced Quick Actions
+        function createQuickTask() {
+            const taskName = prompt('Enter task name:');
+            if (taskName) {
+                addTaskToDashboard(taskName, 'medium', '');
+                showNotification(`Quick task "${taskName}" created!`, 'success');
+            }
+        }
+
+        function addTaskToDashboard(name, priority, dueDate) {
+            // Add to recent tasks section
+            const recentTasksContainer = document.querySelector('.recent-tasks-list');
+            if (recentTasksContainer) {
+                const taskElement = document.createElement('div');
+                taskElement.className = 'task-item';
+                taskElement.style.cssText = `
+                    padding: 0.75rem;
+                    border: 1px solid hsl(var(--border));
+                    border-radius: calc(var(--radius) - 2px);
+                    margin-bottom: 0.5rem;
+                    background: hsl(var(--card));
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                `;
+                
+                const priorityColor = priority === 'high' ? 'hsl(var(--danger))' : 
+                                    priority === 'medium' ? 'hsl(var(--warning))' : 'hsl(var(--success))';
+                
+                taskElement.innerHTML = `
+                    <div>
+                        <div style="font-weight: 500; margin-bottom: 0.25rem;">${name}</div>
+                        <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">
+                            Due: ${dueDate || 'No due date'}
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: ${priorityColor};"></span>
+                        <button onclick="completeTask(this)" style="background: hsl(var(--success)); color: white; border: none; padding: 0.25rem 0.5rem; border-radius: calc(var(--radius) - 4px); font-size: 0.75rem; cursor: pointer;">Complete</button>
+                    </div>
+                `;
+                
+                recentTasksContainer.insertBefore(taskElement, recentTasksContainer.firstChild);
+            }
+            
+            // Update stats
+            DashboardState.quickStats.tasksToday++;
+            updateDashboardStats();
+        }
+
+        function completeTask(button) {
+            const taskItem = button.closest('.task-item');
+            taskItem.style.animation = 'slideOut 0.3s ease-out';
+            setTimeout(() => {
+                taskItem.remove();
+                DashboardState.currentUser.tasksCompleted++;
+                DashboardState.quickStats.tasksToday--;
+                updateDashboardStats();
+                showNotification('Task completed! +1 crown earned', 'success');
+            }, 300);
+        }
+
+        // Dashboard Stats Update
+        function updateDashboardStats() {
+            // Update crown count
+            const crownCount = document.querySelector('.crown-count span');
+            if (crownCount) {
+                crownCount.textContent = DashboardState.currentUser.crowns;
+            }
+            
+            // Update level badge
+            const levelBadge = document.querySelector('.level-badge');
+            if (levelBadge) {
+                levelBadge.textContent = DashboardState.currentUser.level;
+            }
+            
+            // Update quick stats
+            const statsElements = {
+                'tasksToday': document.querySelector('[data-stat="tasksToday"]'),
+                'collaborations': document.querySelector('[data-stat="collaborations"]'),
+                'crownsEarned': document.querySelector('[data-stat="crownsEarned"]'),
+                'focusHours': document.querySelector('[data-stat="focusHours"]')
+            };
+            
+            Object.keys(statsElements).forEach(key => {
+                if (statsElements[key]) {
+                    statsElements[key].textContent = DashboardState.quickStats[key];
+                }
+            });
+        }
+
+        // Enhanced Focus Mode
+        function startFocusMode() {
+            if (DashboardState.focusTimer.isRunning) {
+                showNotification('Focus session already running!', 'warning');
+                return;
+            }
+            
+            DashboardState.focusTimer.isRunning = true;
+            showNotification('Starting 25-minute focus session', 'success');
+            
+            // Update button
+            const button = event.target;
+            button.textContent = 'Focus Session Running...';
+            button.disabled = true;
+            button.style.background = 'hsl(var(--success))';
+            
+            // Start countdown (simplified for demo)
+            setTimeout(() => {
+                DashboardState.focusTimer.isRunning = false;
+                button.textContent = 'Start Focus Session';
+                button.disabled = false;
+                button.style.background = 'hsl(var(--primary))';
+                showNotification('Focus session completed! Take a break.', 'success');
+                
+                // Update focus hours
+                DashboardState.quickStats.focusHours += 0.4; // 25 minutes
+                updateDashboardStats();
+            }, 3000); // 3 seconds for demo (normally 25 minutes)
+        }
+
+        // Real-time Activity Updates
+        function addActivityItem(activity) {
+            const activityContainer = document.querySelector('.activity-list');
+            if (activityContainer) {
+                const activityElement = document.createElement('div');
+                activityElement.className = 'activity-item';
+                activityElement.style.cssText = `
+                    padding: 0.75rem;
+                    border-radius: calc(var(--radius) - 2px);
+                    border-left: 4px solid hsl(var(--primary));
+                    background: hsl(var(--primary-light));
+                    margin-bottom: 0.75rem;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                
+                const timestamp = new Date().toISOString();
+                
+                activityElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.25rem;">${activity.icon}</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500; font-size: 0.875rem;">${activity.title}</div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: hsl(var(--muted-foreground));">
+                                <span class="time-ago" data-timestamp="${timestamp}">Just now</span>
+                                <span>•</span>
+                                <span class="current-time" style="font-size: 0.7rem;"></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                activityContainer.insertBefore(activityElement, activityContainer.firstChild);
+                
+                // Remove old activities if too many
+                const activities = activityContainer.querySelectorAll('.activity-item');
+                if (activities.length > 10) {
+                    activities[activities.length - 1].remove();
+                }
+            }
+        }
+
+        // Dynamic Chart Creation
+        function createProgressChart(containerId, data, options = {}) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = container.offsetWidth;
+            canvas.height = 100;
+            container.innerHTML = '';
+            container.appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // Draw progress bar
+            const progress = data.progress || 0;
+            const barHeight = 8;
+            const barY = height / 2 - barHeight / 2;
+            
+            // Background
+            ctx.fillStyle = 'hsl(var(--muted))';
+            ctx.fillRect(0, barY, width, barHeight);
+            
+            // Progress
+            const progressWidth = (progress / 100) * width;
+            ctx.fillStyle = 'hsl(var(--primary))';
+            ctx.fillRect(0, barY, progressWidth, barHeight);
+            
+            // Add gradient effect
+            const gradient = ctx.createLinearGradient(0, 0, progressWidth, 0);
+            gradient.addColorStop(0, 'hsl(var(--primary))');
+            gradient.addColorStop(1, 'hsl(var(--accent))');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, barY, progressWidth, barHeight);
+            
+            // Progress text
+            ctx.fillStyle = 'hsl(var(--foreground))';
+            ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${progress}%`, width / 2, height - 10);
+        }
+
+        // Real-time Data Updates
+        function updateRealTimeData() {
+            // Update team member statuses
+            DashboardState.realTimeData.teamMembers.forEach(member => {
+                const statuses = ['online', 'busy', 'away', 'offline'];
+                if (Math.random() < 0.1) { // 10% chance to change status
+                    member.status = statuses[Math.floor(Math.random() * statuses.length)];
+                }
+                member.productivity += (Math.random() - 0.5) * 2; // Small productivity fluctuation
+                member.productivity = Math.max(70, Math.min(100, member.productivity));
+            });
+            
+            // Update project progress
+            DashboardState.realTimeData.recentProjects.forEach(project => {
+                if (Math.random() < 0.05) { // 5% chance to update progress
+                    project.progress += Math.random() * 2;
+                    project.progress = Math.min(100, project.progress);
+                }
+            });
+            
+            // Update performance metrics
+            Object.keys(DashboardState.realTimeData.performanceMetrics).forEach(period => {
+                const metrics = DashboardState.realTimeData.performanceMetrics[period];
+                metrics.tasks += Math.floor(Math.random() * 2);
+                metrics.quality += (Math.random() - 0.5) * 1;
+                metrics.quality = Math.max(85, Math.min(100, metrics.quality));
+                metrics.collaboration += (Math.random() - 0.5) * 1;
+                metrics.collaboration = Math.max(80, Math.min(100, metrics.collaboration));
+            });
+            
+            // Update quick stats
+            DashboardState.quickStats.tasksToday += Math.floor(Math.random() * 2);
+            DashboardState.quickStats.collaborations += Math.floor(Math.random() * 1);
+            DashboardState.quickStats.crownsEarned += Math.floor(Math.random() * 1);
+            DashboardState.quickStats.focusHours += (Math.random() * 0.1);
+            
+            renderDynamicContent();
+        }
+
+        // Dynamic Content Rendering
+        function renderDynamicContent() {
+            // Update team members section
+            const teamContainer = document.querySelector('.team-members-list');
+            if (teamContainer) {
+                teamContainer.innerHTML = DashboardState.realTimeData.teamMembers.map(member => `
+                    <div class="team-member" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: calc(var(--radius) - 2px); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); margin-bottom: 0.5rem;">
+                        <div style="position: relative;">
+                            <div style="width: 2.5rem; height: 2.5rem; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                                ${member.avatar}
+                            </div>
+                            <div style="position: absolute; bottom: 0; right: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: ${member.status === 'online' ? 'hsl(var(--success))' : member.status === 'busy' ? 'hsl(var(--warning))' : member.status === 'away' ? 'hsl(var(--danger))' : 'hsl(var(--muted))'}; border: 2px solid hsl(var(--card));"></div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500; font-size: 0.875rem;">${member.name}</div>
+                            <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">${member.role}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.875rem; font-weight: 500; color: hsl(var(--primary));">${Math.round(member.productivity)}%</div>
+                            <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">Productivity</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update projects section
+            const projectsContainer = document.querySelector('.projects-list');
+            if (projectsContainer) {
+                projectsContainer.innerHTML = DashboardState.realTimeData.recentProjects.map(project => `
+                    <div class="project-item" style="padding: 1rem; border-radius: calc(var(--radius) - 2px); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); margin-bottom: 0.75rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <div style="font-weight: 500; font-size: 0.875rem;">${project.name}</div>
+                            <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">${project.team} members</div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                <span style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">Progress</span>
+                                <span style="font-size: 0.75rem; font-weight: 500;">${Math.round(project.progress)}%</span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: hsl(var(--muted)); border-radius: 3px; overflow: hidden;">
+                                <div style="width: ${project.progress}%; height: 100%; background: var(--gradient-primary); border-radius: 3px; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">
+                            Due: ${new Date(project.deadline).toLocaleDateString()}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update deadlines section
+            const deadlinesContainer = document.querySelector('.deadlines-list');
+            if (deadlinesContainer) {
+                deadlinesContainer.innerHTML = DashboardState.realTimeData.upcomingDeadlines.map(deadline => {
+                    const daysLeft = Math.ceil((new Date(deadline.due) - new Date()) / (1000 * 60 * 60 * 24));
+                    const priorityColor = deadline.priority === 'high' ? 'hsl(var(--danger))' : 
+                                        deadline.priority === 'medium' ? 'hsl(var(--warning))' : 'hsl(var(--success))';
+                    
+                    return `
+                        <div class="deadline-item" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: calc(var(--radius) - 2px); background: hsl(var(--card)); border-left: 4px solid ${priorityColor}; margin-bottom: 0.5rem;">
+                            <div style="width: 2rem; height: 2rem; background: ${priorityColor}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; color: white;">
+                                ⏰
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500; font-size: 0.875rem;">${deadline.task}</div>
+                                <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">Due: ${new Date(deadline.due).toLocaleDateString()}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.875rem; font-weight: 500; color: ${priorityColor};">${daysLeft}d</div>
+                                <div style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">left</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            // Update performance metrics
+            updatePerformanceCharts();
+        }
+
+        // Performance Charts
+        function updatePerformanceCharts() {
+            const metrics = DashboardState.realTimeData.performanceMetrics;
+            
+            // Create weekly performance chart
+            createPerformanceChart('weeklyChart', {
+                tasks: metrics.weekly.tasks,
+                quality: metrics.weekly.quality,
+                collaboration: metrics.weekly.collaboration
+            });
+            
+            // Create monthly performance chart
+            createPerformanceChart('monthlyChart', {
+                tasks: metrics.monthly.tasks,
+                quality: metrics.monthly.quality,
+                collaboration: metrics.monthly.collaboration
+            });
+        }
+
+        function createPerformanceChart(containerId, data) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = container.offsetWidth;
+            canvas.height = 120;
+            container.innerHTML = '';
+            container.appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // Draw radar chart
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(centerX, centerY) - 20;
+            
+            // Draw background circles
+            for (let i = 1; i <= 5; i++) {
+                ctx.strokeStyle = 'hsl(var(--muted))';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, (radius / 5) * i, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+            
+            // Draw performance polygon
+            const points = [
+                { x: centerX, y: centerY - (data.tasks / 100) * radius }, // Tasks
+                { x: centerX + (data.quality / 100) * radius * 0.866, y: centerY - (data.quality / 100) * radius * 0.5 }, // Quality
+                { x: centerX + (data.collaboration / 100) * radius * 0.866, y: centerY + (data.collaboration / 100) * radius * 0.5 }, // Collaboration
+                { x: centerX, y: centerY + (data.tasks / 100) * radius * 0.5 }, // Bottom
+                { x: centerX - (data.quality / 100) * radius * 0.866, y: centerY + (data.quality / 100) * radius * 0.5 }, // Left
+                { x: centerX - (data.collaboration / 100) * radius * 0.866, y: centerY - (data.collaboration / 100) * radius * 0.5 } // Top-left
+            ];
+            
+            // Fill polygon
+            ctx.fillStyle = 'hsl(var(--primary) / 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            points.forEach(point => ctx.lineTo(point.x, point.y));
+            ctx.closePath();
+            ctx.fill();
+            
+            // Stroke polygon
+            ctx.strokeStyle = 'hsl(var(--primary))';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            points.forEach(point => ctx.lineTo(point.x, point.y));
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // Dynamic Weather and Time Integration
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Update all time elements
+            const timeElements = document.querySelectorAll('.current-time');
+            timeElements.forEach(element => {
+                element.textContent = now.toLocaleTimeString('en-US', {
+                    hour12: true,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            });
+            
+            // Update all date elements
+            const dateElements = document.querySelectorAll('.current-date');
+            dateElements.forEach(element => {
+                element.textContent = now.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+            });
+            
+            // Update short date elements
+            const shortDateElements = document.querySelectorAll('.current-date-short');
+            shortDateElements.forEach(element => {
+                element.textContent = now.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            });
+            
+            // Update time ago elements
+            const timeAgoElements = document.querySelectorAll('.time-ago');
+            timeAgoElements.forEach(element => {
+                const timestamp = element.getAttribute('data-timestamp');
+                if (timestamp) {
+                    const timeDiff = now - new Date(timestamp);
+                    const minutes = Math.floor(timeDiff / (1000 * 60));
+                    const hours = Math.floor(timeDiff / (1000 * 60 * 60));
+                    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                    
+                    if (days > 0) {
+                        element.textContent = `${days}d ago`;
+                    } else if (hours > 0) {
+                        element.textContent = `${hours}h ago`;
+                    } else if (minutes > 0) {
+                        element.textContent = `${minutes}m ago`;
+                    } else {
+                        element.textContent = 'Just now';
+                    }
+                }
+            });
+            
+                    // Update greeting based on time
+        updateGreeting(now);
+        
+        // Update greeting card
+        updateGreetingCard(now);
+        }
+        
+        function updateGreeting(now) {
+            const hour = now.getHours();
+            let greeting = '';
+            
+            if (hour < 12) {
+                greeting = 'Good Morning';
+            } else if (hour < 17) {
+                greeting = 'Good Afternoon';
+            } else {
+                greeting = 'Good Evening';
+            }
+            
+            const greetingElements = document.querySelectorAll('.time-greeting');
+            greetingElements.forEach(element => {
+                element.textContent = greeting;
+            });
+        }
+        
+        function updateGreetingCard(now) {
+            const greetingCard = document.querySelector('.greeting-card');
+            if (greetingCard) {
+                const greetingContent = greetingCard.querySelector('.greeting-content');
+                if (greetingContent) {
+                    const hour = now.getHours();
+                    let greeting = '';
+                    let emoji = '';
+                    
+                    if (hour < 12) {
+                        greeting = 'Good Morning';
+                        emoji = '🌅';
+                    } else if (hour < 17) {
+                        greeting = 'Good Afternoon';
+                        emoji = '☀️';
+                    } else {
+                        greeting = 'Good Evening';
+                        emoji = '🌙';
+                    }
+                    
+                    // Update or add time display to greeting card
+                    let timeDisplay = greetingCard.querySelector('.greeting-time');
+                    if (!timeDisplay) {
+                        timeDisplay = document.createElement('div');
+                        timeDisplay.className = 'greeting-time';
+                        timeDisplay.style.cssText = `
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                            font-size: 0.875rem;
+                            opacity: 0.9;
+                            margin-top: 0.5rem;
+                        `;
+                        greetingContent.appendChild(timeDisplay);
+                    }
+                    
+                    timeDisplay.innerHTML = `
+                        <span>${emoji}</span>
+                        <span class="time-greeting">${greeting}</span>
+                        <span>•</span>
+                        <span class="current-time"></span>
+                        <span>•</span>
+                        <span class="current-date-short"></span>
+                    `;
+                }
+            }
+        }
+
+        // Enhanced initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Force theme refresh
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            
+            // Load sidebar state
+            const savedSidebarState = localStorage.getItem('sidebarCollapsed');
+            if (savedSidebarState === 'true') {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                sidebar.classList.add('collapsed');
+                mainContent.style.marginLeft = '80px';
+            }
+            
+            // Initialize search functionality
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearch);
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        handleSearch();
+                    }
+                });
+            }
+            
+            // Add data attributes to stats elements
+            const statsElements = document.querySelectorAll('.text-lg.font-bold');
+            statsElements.forEach((element, index) => {
+                const statKeys = ['tasksToday', 'collaborations', 'crownsEarned', 'focusHours'];
+                if (statKeys[index]) {
+                    element.setAttribute('data-stat', statKeys[index]);
+                }
+            });
+            
+            // Initialize dynamic content
+            renderDynamicContent();
+            
+            // Start real-time updates
+            setInterval(updateRealTimeData, 5000); // Update every 5 seconds
+            setInterval(updateDateTime, 1000); // Update time every second
+            
+            // Welcome notification
+            setTimeout(() => {
+                showNotification(`Welcome back, ${DashboardState.currentUser.name}! Your dashboard is ready.`, 'success');
+            }, 500);
+            
+            // Simulate real-time activities
+            setInterval(() => {
+                const activities = [
+                    { icon: '👑', title: 'Team member earned 5 crowns', time: 'Just now' },
+                    { icon: '✅', title: 'Project milestone completed', time: '2 min ago' },
+                    { icon: '🎯', title: 'Focus session started', time: '5 min ago' },
+                    { icon: '🤝', title: 'New collaboration request', time: '10 min ago' },
+                    { icon: '🚀', title: 'Code deployed to production', time: '15 min ago' },
+                    { icon: '📊', title: 'Performance metrics updated', time: '20 min ago' },
+                    { icon: '🎉', title: 'Team goal achieved', time: '25 min ago' },
+                    { icon: '🔧', title: 'Bug fix completed', time: '30 min ago' }
+                ];
+                
+                if (Math.random() < 0.4) { // 40% chance every interval
+                    const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+                    addActivityItem(randomActivity);
+                }
+            }, 15000); // Every 15 seconds
+            
+            // Add dynamic elements to DOM
+            addDynamicElements();
+            
+            // Add floating clock widget
+            addFloatingClock();
+            
+            // Add floating chatbot button
+            addFloatingChatbot();
+        });
+        
+        // Add floating clock widget
+        function addFloatingClock() {
+            const floatingClock = document.createElement('div');
+            floatingClock.id = 'floatingClock';
+            floatingClock.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                right: 20px;
+                background: hsl(var(--card));
+                border: 1px solid hsl(var(--border));
+                border-radius: var(--radius);
+                padding: 1rem;
+                box-shadow: var(--shadow-medium);
+                z-index: 1000;
+                backdrop-filter: blur(10px);
+                min-width: 120px;
+                text-align: center;
+                transition: all 0.3s ease;
+            `;
+            
+            floatingClock.innerHTML = `
+                <div class="current-time" style="font-size: 1.25rem; font-weight: 600; color: hsl(var(--primary)); margin-bottom: 0.25rem;"></div>
+                <div class="current-date-short" style="font-size: 0.75rem; color: hsl(var(--muted-foreground));"></div>
+                <div class="time-greeting" style="font-size: 0.7rem; color: hsl(var(--accent)); margin-top: 0.25rem;"></div>
+            `;
+            
+            // Add hover effect
+            floatingClock.addEventListener('mouseenter', () => {
+                floatingClock.style.transform = 'scale(1.05)';
+                floatingClock.style.boxShadow = 'var(--shadow-strong)';
+            });
+            
+            floatingClock.addEventListener('mouseleave', () => {
+                floatingClock.style.transform = 'scale(1)';
+                floatingClock.style.boxShadow = 'var(--shadow-medium)';
+            });
+            
+            document.body.appendChild(floatingClock);
+        }
+
+        // Add floating chatbot button
+        function addFloatingChatbot() {
+            const floatingChatbot = document.createElement('div');
+            floatingChatbot.id = 'floatingChatbot';
+            floatingChatbot.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: hsl(var(--primary));
+                color: hsl(var(--primary-foreground));
+                border: none;
+                border-radius: 50%;
+                width: 60px;
+                height: 60px;
+                box-shadow: var(--shadow-medium);
+                z-index: 1001;
+                backdrop-filter: blur(10px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            `;
+            
+            floatingChatbot.innerHTML = '🤖';
+            
+            // Add hover effect
+            floatingChatbot.addEventListener('mouseenter', () => {
+                floatingChatbot.style.transform = 'scale(1.1)';
+                floatingChatbot.style.boxShadow = 'var(--shadow-strong)';
+            });
+            
+            floatingChatbot.addEventListener('mouseleave', () => {
+                floatingChatbot.style.transform = 'scale(1)';
+                floatingChatbot.style.boxShadow = 'var(--shadow-medium)';
+            });
+            
+            // Add click event to open AI Assistant
+            floatingChatbot.addEventListener('click', () => {
+                // AI Assistant functionality removed
+            alert('AI Assistant feature is currently unavailable');
+            });
+            
+            document.body.appendChild(floatingChatbot);
+        }
+
+        // Add dynamic elements to the dashboard
+        function addDynamicElements() {
+            // Add time and date display to header
+            const header = document.querySelector('.header');
+            if (header) {
+                const timeDisplay = document.createElement('div');
+                timeDisplay.style.cssText = `
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    font-size: 0.875rem;
+                    margin-left: auto;
+                `;
+                timeDisplay.innerHTML = `
+                    <div class="current-time" style="font-weight: 600; color: hsl(var(--primary)); font-size: 1rem;"></div>
+                    <div class="current-date" style="color: hsl(var(--muted-foreground)); font-size: 0.75rem;"></div>
+                `;
+                header.appendChild(timeDisplay);
+            }
+            
+            // Add time display to sidebar
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar) {
+                const sidebarTimeDisplay = document.createElement('div');
+                sidebarTimeDisplay.style.cssText = `
+                    background: hsl(var(--card));
+                    border: 1px solid hsl(var(--border));
+                    border-radius: var(--radius);
+                    padding: 1rem;
+                    margin-bottom: 1rem;
+                    text-align: center;
+                `;
+                sidebarTimeDisplay.innerHTML = `
+                    <div class="current-time" style="font-size: 1.5rem; font-weight: 600; color: hsl(var(--primary)); margin-bottom: 0.25rem;"></div>
+                    <div class="current-date-short" style="font-size: 0.875rem; color: hsl(var(--muted-foreground));"></div>
+                    <div class="time-greeting" style="font-size: 0.75rem; color: hsl(var(--accent)); margin-top: 0.25rem;"></div>
+                `;
+                sidebar.insertBefore(sidebarTimeDisplay, sidebar.firstChild);
+            }
+            
+            // Add dynamic containers for real-time data
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) {
+                // Add team members section
+                const teamSection = document.createElement('div');
+                teamSection.className = 'card';
+                teamSection.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">👥 Team Members</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">Live Status</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: hsl(var(--accent));">
+                                <span>🕐</span>
+                                <span class="current-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-members-list"></div>
+                `;
+                mainContent.appendChild(teamSection);
+                
+                // Add projects section
+                const projectsSection = document.createElement('div');
+                projectsSection.className = 'card';
+                projectsSection.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Active Projects</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">Progress Tracking</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: hsl(var(--accent));">
+                                <span>📅</span>
+                                <span class="current-date-short"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="projects-list"></div>
+                `;
+                mainContent.appendChild(projectsSection);
+                
+                // Add deadlines section
+                const deadlinesSection = document.createElement('div');
+                deadlinesSection.className = 'card';
+                deadlinesSection.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">⏰ Upcoming Deadlines</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">Priority Tasks</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: hsl(var(--accent));">
+                                <span>⏰</span>
+                                <span class="current-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deadlines-list"></div>
+                `;
+                deadlinesSection.style.marginTop = '1.5rem';
+                mainContent.appendChild(deadlinesSection);
+                
+                // Add performance charts section
+                const chartsSection = document.createElement('div');
+                chartsSection.className = 'card';
+                chartsSection.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Performance Analytics</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">Real-time Metrics</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: hsl(var(--accent));">
+                                <span>📈</span>
+                                <span class="current-date-short"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem; font-size: 0.875rem;">Weekly Performance</h4>
+                            <div id="weeklyChart"></div>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem; font-size: 0.875rem;">Monthly Performance</h4>
+                            <div id="monthlyChart"></div>
+                        </div>
+                    </div>
+                `;
+                chartsSection.style.marginTop = '1.5rem';
+                mainContent.appendChild(chartsSection);
+            }
+        }
+
+        // Logout function
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                // Clear any stored user data
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('userSettings');
+                
+                // Show logout message
+                showNotification('Logging out...', 'info');
+                
+                // Redirect to home page after a short delay
+                setTimeout(() => {
+                    window.location.href = '../home.html';
+                }, 1000);
+            }
+        }
+    </script>
+    <script src="theme-utils.js"></script>
+
+    <script src="dynamic-utils.js"></script>
+</body>
+</html>
